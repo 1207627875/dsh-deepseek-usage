@@ -726,11 +726,13 @@ window.__ModuleLoader__.load({
       setTimeout(() => URL.revokeObjectURL(url), 60_000)
     }
 
+    // DSH's shell.overlay is z-index 20. Keep the panel's internal layers below it
+    // and isolate them, so a sticky topbar cannot paint over another plugin's dialog.
     const CSS = `
-      .du-root { --du-surface:color-mix(in srgb, var(--dsw-alias-label-primary) 4.5%, var(--dsw-alias-bg-base)); --du-surface-strong:color-mix(in srgb, var(--dsw-alias-label-primary) 7%, var(--dsw-alias-bg-base)); --du-blue:var(--dsw-alias-brand-primary-new-colorprimary-new-color, var(--dsw-static-deepseek-500, #4176e6)); --du-orange:var(--dsw-alias-state-warn-primary); --du-blue-tint:color-mix(in srgb, var(--du-blue) 12%, transparent); box-sizing:border-box; width:100%; height:100%; overflow:auto; background:var(--dsw-alias-bg-base); color:var(--dsw-alias-label-primary); font-family:inherit; font-size:14px; line-height:1.5; }
+      .du-root { --du-surface:color-mix(in srgb, var(--dsw-alias-label-primary) 4.5%, var(--dsw-alias-bg-base)); --du-surface-strong:color-mix(in srgb, var(--dsw-alias-label-primary) 7%, var(--dsw-alias-bg-base)); --du-blue:var(--dsw-alias-brand-primary-new-colorprimary-new-color, var(--dsw-static-deepseek-500, #4176e6)); --du-orange:var(--dsw-alias-state-warn-primary); --du-blue-tint:color-mix(in srgb, var(--du-blue) 12%, transparent); box-sizing:border-box; isolation:isolate; width:100%; height:100%; overflow:auto; background:var(--dsw-alias-bg-base); color:var(--dsw-alias-label-primary); font-family:inherit; font-size:14px; line-height:1.5; }
       .du-root *, .du-root *::before, .du-root *::after { box-sizing:border-box; }
       .du-container { width:100%; max-width:1010px; margin:0 auto; padding:18px 32px 56px; }
-      .du-topbar { position:sticky; top:0; z-index:60; display:flex; align-items:center; justify-content:space-between; gap:12px 20px; flex-wrap:wrap; margin-bottom:10px; padding:8px 0 7px; background:var(--dsw-alias-bg-base); }
+      .du-topbar { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:12px 20px; flex-wrap:wrap; margin-bottom:10px; padding:8px 0 7px; background:var(--dsw-alias-bg-base); }
       .du-tabs { display:flex; align-items:center; gap:24px; }
       .du-tab { appearance:none; background:transparent; border:0; border-bottom:2px solid transparent; padding:7px 0 9px; margin:0; color:var(--dsw-alias-label-secondary); font:inherit; font-size:13px; line-height:1.5; cursor:pointer; white-space:nowrap; }
       .du-tab:hover { color:var(--dsw-alias-label-primary); }
@@ -779,7 +781,7 @@ window.__ModuleLoader__.load({
       .du-export-btn { appearance:none; display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:8px 20px; border-radius:999px; border:0; background:var(--dsw-alias-label-primary); color:var(--dsw-alias-bg-base); font:inherit; font-size:13px; font-weight:500; cursor:pointer; white-space:nowrap; }
       .du-export-btn:hover { opacity:.86; }
       .du-export-btn:disabled { opacity:.4; cursor:default; }
-      .du-popover { position:absolute; z-index:50; top:calc(100% + 8px); left:0; min-width:220px; max-width:min(370px,calc(100vw - 64px)); padding:8px; border-radius:12px; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-base); box-shadow:0 12px 32px color-mix(in srgb, var(--dsw-alias-label-primary) 16%, transparent); }
+      .du-popover { position:absolute; z-index:14; top:calc(100% + 8px); left:0; min-width:220px; max-width:min(370px,calc(100vw - 64px)); padding:8px; border-radius:12px; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-base); box-shadow:0 12px 32px color-mix(in srgb, var(--dsw-alias-label-primary) 16%, transparent); }
       .du-popover.du-popover-wide { min-width:280px; }
       .du-popover-search { display:block; width:100%; border:0; border-bottom:1px solid var(--dsw-alias-border-l1); border-radius:0; padding:8px 8px 9px; margin:0 0 5px; background:transparent; color:var(--dsw-alias-label-primary); font:inherit; font-size:13px; }
       .du-popover-search::placeholder { color:var(--dsw-alias-label-secondary); opacity:.85; }
@@ -819,7 +821,7 @@ window.__ModuleLoader__.load({
       .du-chart-axis { fill:var(--dsw-alias-label-secondary); font-size:12px; font-variant-numeric:tabular-nums; }
       .du-chart-empty { display:flex; align-items:center; justify-content:center; min-height:180px; padding:18px; color:var(--dsw-alias-label-secondary); font-size:13px; text-align:center; }
       .du-chart-note { color:var(--dsw-alias-label-secondary); font-size:11px; line-height:1.5; margin:2px 0 0; }
-      .du-tooltip { position:absolute; z-index:20; top:12px; min-width:170px; max-width:270px; padding:11px 13px; border-radius:12px; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-base); color:var(--dsw-alias-label-primary); box-shadow:0 12px 32px color-mix(in srgb, var(--dsw-alias-label-primary) 16%, transparent); pointer-events:none; font-size:12px; line-height:1.45; }
+      .du-tooltip { position:absolute; z-index:8; top:12px; min-width:170px; max-width:270px; padding:11px 13px; border-radius:12px; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-base); color:var(--dsw-alias-label-primary); box-shadow:0 12px 32px color-mix(in srgb, var(--dsw-alias-label-primary) 16%, transparent); pointer-events:none; font-size:12px; line-height:1.45; }
       .du-tooltip-head { display:flex; align-items:baseline; justify-content:space-between; gap:20px; margin-bottom:4px; }
       .du-tooltip-title { font-size:13px; font-weight:600; white-space:nowrap; }
       .du-tooltip-total { font-size:12px; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }

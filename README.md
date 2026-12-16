@@ -31,8 +31,8 @@
 
 ### 方式二：从本地目录安装
 
-1. 在 [Releases](https://github.com/1207627875/dsh-deepseek-usage/releases/latest) 下载 `dsh-deepseek-usage-v1.0.0.zip` 并解压，或直接 `git clone` 本仓库。
-2. 在 **插件 → 添加插件** 中输入解压目录的绝对路径（例如 `C:\Tools\dsh-deepseek-usage-v1.0.0`）并点击 **安装**。
+1. 在 [Releases](https://github.com/1207627875/dsh-deepseek-usage/releases/latest) 下载 `dsh-deepseek-usage-v1.0.1.zip` 并解压，或直接 `git clone` 本仓库。
+2. 在 **插件 → 添加插件** 中输入解压目录的绝对路径（例如 `C:\Tools\dsh-deepseek-usage-v1.0.1`）并点击 **安装**。
 3. 安装完成后点击 **立即启用**，再按上面的第 4 步登录 DeepSeek 并使用。
 
 ## 界面截图
