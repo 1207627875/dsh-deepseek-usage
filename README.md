@@ -9,6 +9,30 @@
 - 每个 API Key 的时段消费明细（消费、请求、Tokens、占比），点击即可单独筛选；
 - **API keys** 标签页：完整 Key 列表、项目、掩码 Key、创建/最近使用日期与时段消费。
 
+## 界面截图
+
+以下均为运行中的真实插件截图。为避免泄露账号信息，已裁掉 DSH 的工作区列表，并用马赛克遮挡余额、用量数值、API Key 名称、项目名称和 Tracking ID 等敏感信息。
+
+### 左侧栏入口
+
+![左侧栏中的 DeepSeek 用量入口](docs/screenshots/01-sidebar-entry.webp)
+
+### 用量信息总览
+
+![用量信息总览：余额、用量指标与消费图表（敏感数值已打码）](docs/screenshots/02-usage-overview.webp)
+
+### 模型图表
+
+![deepseek-flash 的 API 请求次数与 Tokens 图表（敏感数值已打码）](docs/screenshots/03-model-charts.webp)
+
+### 按 API Key 消费明细
+
+![按 API Key 消费明细表（数据行已打码）](docs/screenshots/04-api-key-breakdown.webp)
+
+### API keys 页
+
+![API keys 列表（敏感字段已打码）](docs/screenshots/05-api-keys.webp)
+
 ## 使用
 
 1. 打开 DSH 左下角的 **设置 → 账号**，确认已登录 DeepSeek 账号。
@@ -32,6 +56,12 @@
 - API Key 列表中的「创建 API Key」等平台写操作需要到开放平台完成。
 - 若显示未登录或登录失效，请在 DSH 的「设置 → 账号」重新登录后点击「重试」。
 
+## 许可证
+
+本项目采用 [MIT License](LICENSE) 许可，可自由使用、复制、修改、合并、发布、分发、再许可及销售，请保留版权与许可声明。
+
+Copyright (c) 2026 1207627875
+
 ## English
 
 Adds **DeepSeek usage** to the DSH left sidebar. It presents a DeepSeek Open Platform-style usage page with balance and lifetime spend, spend/request/token metrics, time/project/API-key filters, cost/request/token charts, per-API-key spend details, and an API keys tab.
@@ -39,3 +69,7 @@ Adds **DeepSeek usage** to the DSH left sidebar. It presents a DeepSeek Open Pla
 Sign in to your DeepSeek account in DSH Settings → Account first. The plugin reads from the same Open Platform usage data as the account's usage page. Queries are read-only; the token stays in the Host and is never sent to the browser. Actions that would write to the account open the platform in a new tab. Custom date ranges are limited to 31 days, matching the platform.
 
 This is a local DSH plugin, not an official DeepSeek release. It targets the platform endpoints used by the web app and may need updates if those endpoints change. Requires DSH `0.3.0-rc.2` (compatible `0.3.x`).
+
+## License
+
+Licensed under the [MIT License](LICENSE).

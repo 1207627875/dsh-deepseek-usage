@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "license": "MIT",
   "description": "DeepSeek Open Platform-style usage and balance panel in the DSH left sidebar.",
   "exports": {
     ".": "./index.js",
@@ -16,7 +17,9 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "docs"
   ],
   "engines": {
     "dsh": "^0.3.0-rc.2"
