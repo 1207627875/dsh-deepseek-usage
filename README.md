@@ -9,6 +9,30 @@
 - 每个 API Key 的时段消费明细（消费、请求、Tokens、占比），点击即可单独筛选；
 - **API keys** 标签页：完整 Key 列表、项目、掩码 Key、创建/最近使用日期与时段消费。
 
+## 安装
+
+需要 DSH `0.3.0-rc.2`（或兼容的 `0.3.x`）。
+
+### 方式一：在 DSH 中填写 GitHub 地址
+
+1. 在 DSH 左侧栏打开 **插件**，点击右上角的 **添加插件**。
+2. 在「输入插件的包名、GitHub 仓库地址或本地目录路径」输入框中粘贴下面的地址，然后点击 **安装**：
+
+   ```text
+   https://github.com/1207627875/dsh-deepseek-usage
+   ```
+
+3. 安装完成后点击 **立即启用**。如果插件卡片已经显示为启用，可以跳过这一步。
+4. 打开左下角 **设置 → 账号**，确认已登录 DeepSeek 账号。回到左侧栏点击 **DeepSeek 用量** 即可使用。
+
+> **注意：** 顶部安装源（例如「中国大陆镜像源」）只影响 npm 注册表包及其依赖。这里的 GitHub 地址由 Git / pnpm 直接从 GitHub 获取，不经过国内镜像。若提示「无法访问 GitHub」或「连接 GitHub 超时」，请确认电脑可以访问 `github.com`，或为 Git 配置可用的代理后重试。仓库根目录就是 DSH 插件包 `@local/deepseek-usage`，直接填上面的地址即可，无需填写子目录。
+
+### 方式二：从本地目录安装
+
+1. 在 [Releases](https://github.com/1207627875/dsh-deepseek-usage/releases/latest) 下载 `dsh-deepseek-usage-v1.0.0.zip` 并解压，或直接 `git clone` 本仓库。
+2. 在 **插件 → 添加插件** 中输入解压目录的绝对路径（例如 `C:\Tools\dsh-deepseek-usage-v1.0.0`）并点击 **安装**。
+3. 安装完成后点击 **立即启用**，再按上面的第 4 步登录 DeepSeek 并使用。
+
 ## 界面截图
 
 以下均为运行中的真实插件截图。为避免泄露账号信息，已裁掉 DSH 的工作区列表，并用马赛克遮挡余额、用量数值、API Key 名称、项目名称和 Tracking ID 等敏感信息。
@@ -69,6 +93,18 @@ Adds **DeepSeek usage** to the DSH left sidebar. It presents a DeepSeek Open Pla
 Sign in to your DeepSeek account in DSH Settings → Account first. The plugin reads from the same Open Platform usage data as the account's usage page. Queries are read-only; the token stays in the Host and is never sent to the browser. Actions that would write to the account open the platform in a new tab. Custom date ranges are limited to 31 days, matching the platform.
 
 This is a local DSH plugin, not an official DeepSeek release. It targets the platform endpoints used by the web app and may need updates if those endpoints change. Requires DSH `0.3.0-rc.2` (compatible `0.3.x`).
+
+## Installation
+
+Open **Plugins → Add plugin** in DSH, paste the repository URL below, and select **Install**:
+
+```text
+https://github.com/1207627875/dsh-deepseek-usage
+```
+
+Choose **Enable now** after installation if prompted, sign in under **Settings → Account**, and open **DeepSeek usage** in the sidebar. The install-source selector (for example the mainland China mirror) only applies to registry packages; a GitHub URL is fetched directly by Git/pnpm and needs access to `github.com` or a working Git proxy.
+
+Alternatively, download the release zip, extract it, and enter the absolute path to the extracted directory in the same dialog.
 
 ## License
 
