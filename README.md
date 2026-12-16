@@ -13,6 +13,8 @@
 
 需要 DSH `0.3.0-rc.2`（或兼容的 `0.3.x`）。
 
+> 如果之前用本地目录方式安装过同一个插件，请先在 **插件** 页卸载旧安装（不会删除原源码目录），再按下面的方式重新安装；不要在保留旧链接安装的情况下直接再次添加，否则 Windows 下的 pnpm 可能无法替换现有插件目录。
+
 ### 方式一：在 DSH 中填写 GitHub 地址
 
 1. 在 DSH 左侧栏打开 **插件**，点击右上角的 **添加插件**。
@@ -95,6 +97,8 @@ Sign in to your DeepSeek account in DSH Settings → Account first. The plugin r
 This is a local DSH plugin, not an official DeepSeek release. It targets the platform endpoints used by the web app and may need updates if those endpoints change. Requires DSH `0.3.0-rc.2` (compatible `0.3.x`).
 
 ## Installation
+
+If a previous installation was made from a local directory, remove it on the **Plugins** page first (this does not delete the source directory), then install again from the URL below.
 
 Open **Plugins → Add plugin** in DSH, paste the repository URL below, and select **Install**:
 
