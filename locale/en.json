@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek usage",
+    "description": "Open a DeepSeek Open Platform-style usage panel from the DSH left sidebar. See your top-up balance and lifetime spend, filter spending and token charts by time, project, and API key (custom date ranges up to 31 days), and inspect per-API-key spend plus the full API key list. Sign in to DeepSeek in DSH Settings → Account first. Queries are read-only and never change your account or keys; actions such as creating an API key open the platform."
+  }
+}

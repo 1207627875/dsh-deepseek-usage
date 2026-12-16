@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek 用量",
+    "description": "从 DSH 左侧栏打开 DeepSeek 开放平台风格的用量面板：查看充值余额、累计消费、所选时段的消费与 Token 图表，按时间、项目和 API Key 筛选（自定义日期最多 31 天），并查看每个 API Key 的消费明细与完整 API Key 列表。需先在 DSH「设置 → 账号」中登录 DeepSeek；只读查询，不会修改账号或 API Key，创建 API Key 等写操作会打开开放平台。"
+  }
+}
