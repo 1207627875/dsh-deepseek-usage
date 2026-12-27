@@ -11,7 +11,7 @@
 
 ## 安装
 
-需要 DSH `0.3.0-rc.2`（或兼容的 `0.3.x`）。
+支持 DSH `0.4.0-rc.1`（兼容的 `0.4.x`）以及 `0.3.0-rc.2`（兼容的 `0.3.x`）。
 
 > 如果之前用本地目录方式安装过同一个插件，请先在 **插件** 页卸载旧安装（不会删除原源码目录），再按下面的方式重新安装；不要在保留旧链接安装的情况下直接再次添加，否则 Windows 下的 pnpm 可能无法替换现有插件目录。
 
@@ -31,8 +31,8 @@
 
 ### 方式二：从本地目录安装
 
-1. 在 [Releases](https://github.com/1207627875/dsh-deepseek-usage/releases/latest) 下载 `dsh-deepseek-usage-v1.0.1.zip` 并解压，或直接 `git clone` 本仓库。
-2. 在 **插件 → 添加插件** 中输入解压目录的绝对路径（例如 `C:\Tools\dsh-deepseek-usage-v1.0.1`）并点击 **安装**。
+1. 在 [Releases](https://github.com/1207627875/dsh-deepseek-usage/releases/latest) 下载 `dsh-deepseek-usage-v1.0.2.zip` 并解压，或直接 `git clone` 本仓库。
+2. 在 **插件 → 添加插件** 中输入解压目录的绝对路径（例如 `C:\Tools\dsh-deepseek-usage-v1.0.2`）并点击 **安装**。
 3. 安装完成后点击 **立即启用**，再按上面的第 4 步登录 DeepSeek 并使用。
 
 ## 界面截图
@@ -77,7 +77,7 @@
 ## 说明与限制
 
 - 这是本地 DSH 插件，不是 DeepSeek 官方发布物；读取的是开放平台网页版当前使用的用量接口，平台更新后接口行为可能变化。
-- 需要 DSH `0.3.0-rc.2`（或兼容的 `0.3.x`），并已在 DSH 中登录 DeepSeek 账号。
+- 支持 DSH `0.4.0-rc.1`（兼容的 `0.4.x`）以及 `0.3.0-rc.2`（兼容的 `0.3.x`）；已在 DSH `0.4.0-rc.1` 中验证。请在 DSH 中登录 DeepSeek 账号。
 - 时间轴使用当前浏览器的时区偏移；日期范围按自然日计算，自定义范围最多 31 天（与开放平台限制一致）。数据可能有约 5 分钟延迟（与开放平台提示一致）。
 - API Key 列表中的「创建 API Key」等平台写操作需要到开放平台完成。
 - 若显示未登录或登录失效，请在 DSH 的「设置 → 账号」重新登录后点击「重试」。
@@ -94,7 +94,7 @@ Adds **DeepSeek usage** to the DSH left sidebar. It presents a DeepSeek Open Pla
 
 Sign in to your DeepSeek account in DSH Settings → Account first. The plugin reads from the same Open Platform usage data as the account's usage page. Queries are read-only; the token stays in the Host and is never sent to the browser. Actions that would write to the account open the platform in a new tab. Custom date ranges are limited to 31 days, matching the platform.
 
-This is a local DSH plugin, not an official DeepSeek release. It targets the platform endpoints used by the web app and may need updates if those endpoints change. Requires DSH `0.3.0-rc.2` (compatible `0.3.x`).
+This is a local DSH plugin, not an official DeepSeek release. It targets the platform endpoints used by the web app and may need updates if those endpoints change. Supports DSH `0.4.0-rc.1` (compatible `0.4.x`) and `0.3.0-rc.2` (compatible `0.3.x`).
 
 ## Installation
 

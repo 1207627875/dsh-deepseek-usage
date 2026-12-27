@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto'
 export const inject = ['deepseekAccount', 'webServer']
 
 const API_PREFIX = '/deepseek-usage-api'
-const RUNNING_DSH_VERSION = '0.3.0-rc.2'
+const RUNNING_DSH_VERSION = '0.4.0-rc.1'
 const META_TTL_MS = 45_000
 const USAGE_TTL_MS = 15_000
 const MAX_USAGE_CACHE_ENTRIES = 32
